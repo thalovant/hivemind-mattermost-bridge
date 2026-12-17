@@ -20,6 +20,7 @@ def test_the_image_runs_as_uid_10001_with_its_home_where_the_platform_mounts_it(
     assert "USER bridge" in LINES
     assert any("--uid 10001" in line and "bridge" in line for line in LINES)
     assert "HOME=/home/bridge" in DOCKERFILE
+    assert "MATTERMOST_DEDICATED_HOME=1" in DOCKERFILE
 
 
 def test_the_build_context_leaves_local_state_out():

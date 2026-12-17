@@ -1,5 +1,21 @@
 # FAQ: hivemind-mattermost-bridge
 
+## What happens on first startup with an empty volume?
+
+The image provisions the dedicated bridge user's identity file with owner-only
+permissions. The client can then pin the hub key. An existing identity is never
+replaced, even if invalid. Leave `MATTERMOST_DEDICATED_HOME` unset on a shared
+host and provision your identity separately.
+
+## Why does the loopback test need a newer client?
+
+The fixture isolates its identity with `app_name`. Install the e2e extra to get the required client version.
+
+## Why did the test hub hear a question but send no reply?
+
+The agent relay treats a message whose source is still the connected peer as a request.
+Use `msg.reply("speak", data)` to swap the routing fields while preserving the thread and channel.
+
 ## Why does the bot ignore some posts in a channel?
 
 Outside a one-to-one DM, `HiveMindMattermostBridge.addressed_text` forwards only posts that mention `@botname` or that reply in a thread the bot started, and removes the mention first. `MATTERMOST_REQUIRE_MENTION=false` forwards every post the bot can read. Posts in channels not in `MATTERMOST_ALLOWED_CHANNELS`, posts by bots, webhooks and plugins, and system posts are never forwarded (`handle_posted`).

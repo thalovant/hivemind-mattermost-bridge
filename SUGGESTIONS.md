@@ -1,5 +1,19 @@
 # Suggestions: hivemind-mattermost-bridge
 
+## Preserve the identity volume across restarts
+
+Keep the dedicated bridge user's identity directory persistent when possible.
+A fresh ephemeral mount loses remembered hub pins even when the client key is mounted.
+
+## Exercise the e2e minimum
+
+Check the declared test client floor when adding a new identity API to the loopback fixture.
+
+## Keep agent fixtures aligned
+
+Use the bus reply API in any new scenario. Keep checking the actual channel,
+thread root and mention in the posted result so a dropped reply fails the test.
+
 ## Resume the websocket after a gap
 
 - **Problem:** AUDIT.md section 5: posts made while the websocket is down are never seen.

@@ -1,5 +1,22 @@
 # Audit: hivemind-mattermost-bridge
 
+## 2026-12-16 – Empty identity volume
+
+Reproduced a refusal to store the first pin when the bridge had only a mounted
+Noise key. The single-user image now exclusively creates an empty identity store
+at first boot. The client still validates pins and malformed files. The server
+test stops before sending posts if the bridge fails its probes.
+
+## 2026-12-16 – Loopback test dependencies
+
+Verified the 1.0.16a1 identity constructor lacks the application parameter. The e2e extra now requires 1.2.0a1.
+
+## 2026-12-16 – Loopback reply routing
+
+Reproduced the missing reply after connecting with a test-specific identity.
+Both simulated agents had retained the satellite as the reply source. Both now use
+the bus reply API. The ACL still grants only `recognizer_loop:utterance`.
+
 ## 2026-11-15 - Per-file author/date/motive headers
 
 Known failing test, not caused by this change: `tests/e2e/test_bridge_hivemind_e2e.py::test_round_trip_mattermost_to_hivemind_and_back` ("no reply posted: the speak never round-tripped", 1 failed, 180 passed on Python 3.12 and 3.14). On 2026-11-15 the same test failed identically when CI was re-run on the unchanged `main` commit of 2026-11-03 (run 41650622596, which had passed then), so a dependency or environment change since then is the likely cause. Not investigated further.
