@@ -1,5 +1,9 @@
 # Maintenance report: hivemind-mattermost-bridge
 
+## 2026-12-16 – Loopback client floor
+
+Codex verified both published constructors and raised the e2e extra to 1.2.0a1. The runtime floor is unchanged.
+
 ## 2026-12-16 – Dedicated container home
 
 Codex reproduced the pin failure, implemented explicit identity provisioning for

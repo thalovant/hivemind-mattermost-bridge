@@ -7,6 +7,10 @@ Noise key. The single-user image now exclusively creates an empty identity store
 at first boot. The client still validates pins and malformed files. The server
 test stops before sending posts if the bridge fails its probes.
 
+## 2026-12-16 – Loopback test dependencies
+
+Verified the 1.0.16a1 identity constructor lacks the application parameter. The e2e extra now requires 1.2.0a1.
+
 ## 2026-12-16 – Loopback reply routing
 
 Reproduced the missing reply after connecting with a test-specific identity.

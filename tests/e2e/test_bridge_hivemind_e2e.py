@@ -41,7 +41,7 @@ ANSWER = "the weather is sunny"
 
 
 def _hivemind_client(url: str, key: str, password: str) -> HiveMessageBusClient:
-    """A real HiveMessageBusClient pointed at the loopback hub, its identity in memory."""
+    """A real HiveMessageBusClient pointed at the loopback hub, its identity in the temporary HiveScope home."""
     host, port = url.replace("ws://", "").replace("wss://", "").rstrip("/").split(":")
     identity = NodeIdentity(app_name="mattermost-e2e")
     identity.access_key = key

@@ -18,6 +18,7 @@ test = ["pytest"]
 e2e = [
     "pytest",
     "hivescope>=0.8.0a1",
+    "hivemind-bus-client>=1.2.0a1",  # NodeIdentity(app_name=...) in the loopback fixture
 ]
 
 [project.urls]
