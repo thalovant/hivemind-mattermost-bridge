@@ -2,6 +2,7 @@
 
 | Key | Value |
 | --- | --- |
+| Test agent | `Message.reply` routes answers back to the requesting satellite in both integration suites |
 | Package (distribution) | `HiveMind-mattermost-bridge` |
 | Import name | `mattermost_bridge` |
 | Version | `0.3.0` (`mattermost_bridge/version.py`) |

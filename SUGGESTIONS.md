@@ -1,5 +1,10 @@
 # Suggestions: hivemind-mattermost-bridge
 
+## Keep agent fixtures aligned
+
+Use the bus reply API in any new scenario. Keep checking the actual channel,
+thread root and mention in the posted result so a dropped reply fails the test.
+
 ## Resume the websocket after a gap
 
 - **Problem:** AUDIT.md section 5: posts made while the websocket is down are never seen.

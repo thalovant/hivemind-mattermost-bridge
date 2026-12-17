@@ -1,5 +1,14 @@
 # Maintenance report: hivemind-mattermost-bridge
 
+## 2026-12-16 – Exercise real reply routing
+
+Codex generated these changes. The loopback client uses an application-specific
+identity in the temporary HiveScope home. The loopback and container responders now
+return a reply with the agent as source. The production Noise key mount is unchanged.
+
+Python 3.14 passed all 181 tests locally, including the threaded follow-up and
+rejected credentials. The separate container integration test runs on GitHub.
+
 ## 2026-11-15 - Removed the per-file author/date/motive headers
 
 Rationale: the workspace owner withdrew the per-file author/date/motive header convention (hard rule: no such header anywhere). Removed the header line (and the blank line after it) from every file that carried one, 14 files in this change; and removed the rule that every Markdown file starts with such a header line from `AGENTS.md`. No code, behaviour or documentation content changed; only the header lines.

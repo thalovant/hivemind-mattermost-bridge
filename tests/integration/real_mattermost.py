@@ -151,10 +151,8 @@ class Hub:
             utterance = (msg.data.get("utterances") or [""])[0]
             self.asked.append({"utterance": utterance,
                                "session": msg.context.get("session", {}).get("session_id")})
-            context = dict(msg.context)
-            context["destination"] = context.get("source") or context.get("peer")
             tag = utterance.split()[0] if utterance.split() else "?"
-            bus.emit(Message("speak", {"utterance": f"answer to {tag}"}, context))
+            bus.emit(msg.reply("speak", {"utterance": f"answer to {tag}"}))
 
         bus.on("recognizer_loop:utterance", respond)
         host, port = self.master.network_protocol.url.replace("ws://", "").rstrip("/").split(":")

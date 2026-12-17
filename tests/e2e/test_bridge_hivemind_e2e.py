@@ -43,7 +43,7 @@ ANSWER = "the weather is sunny"
 def _hivemind_client(url: str, key: str, password: str) -> HiveMessageBusClient:
     """A real HiveMessageBusClient pointed at the loopback hub, its identity in memory."""
     host, port = url.replace("ws://", "").replace("wss://", "").rstrip("/").split(":")
-    identity = NodeIdentity()
+    identity = NodeIdentity(app_name="mattermost-e2e")
     identity.access_key = key
     identity.password = password
     identity.default_master = f"ws://{host}"
@@ -66,9 +66,7 @@ def _install_agent_responder(master, answer: str) -> None:
     bus = master.agent_protocol.bus
 
     def respond(msg: Message) -> None:
-        context = dict(msg.context)
-        context["destination"] = context.get("source") or context.get("peer")
-        bus.emit(Message("speak", {"utterance": answer}, context))
+        bus.emit(msg.reply("speak", {"utterance": answer}))
 
     bus.on("recognizer_loop:utterance", respond)
 
