@@ -17,6 +17,7 @@ reads a container's termination message) and exits with status 78
 import argparse
 import os
 import signal
+from pathlib import Path
 from typing import Mapping, Optional, Sequence
 
 from ovos_utils.log import LOG
@@ -275,6 +276,19 @@ def stop_on_sigterm(signum: int, frame: object) -> None:
 def main(argv: Optional[Sequence[str]] = None) -> None:
     """Run the bridge with settings from flags, the environment and secret files."""
     options = resolve_options(argv)
+    # Only this image's dedicated user owns the mounted HiveMind directory.
+    # Provision its identity explicitly on the first boot of a fresh volume.
+    # Never replace pin state, change the node name, or copy the mounted key.
+    if os.environ.get("MATTERMOST_DEDICATED_HOME") == "1":
+        directory = Path.home() / ".config" / "hivemind"
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        try:
+            fd = os.open(directory / "_identity.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError:
+            pass  # The client validates existing state and fails closed on corruption.
+        else:
+            with os.fdopen(fd, "w", encoding="utf-8") as identity:
+                identity.write("{}")
     if is_cleartext(options["url"]):
         LOG.warning("MATTERMOST_URL starts with http://: the bot's token and every "
                     "message travel unencrypted; use https://")

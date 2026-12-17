@@ -2,6 +2,7 @@
 
 | Key | Value |
 | --- | --- |
+| Container only | `MATTERMOST_DEDICATED_HOME=1` provisions the identity store on an empty bridge volume |
 | Test agent | `Message.reply` routes answers back to the requesting satellite in both integration suites |
 | Package (distribution) | `HiveMind-mattermost-bridge` |
 | Import name | `mattermost_bridge` |

@@ -273,3 +273,42 @@ def test_a_cleartext_server_url_is_warned_about(monkeypatch, url, warned):
     cli.main([])
     said = " ".join(str(call.args[0]) for call in log.warning.call_args_list)
     assert ("unencrypted" in said) is warned
+
+
+@pytest.mark.parametrize("dedicated", [False, True])
+def test_only_the_dedicated_container_home_is_provisioned(tmp_path, monkeypatch, dedicated):
+    import mattermost_bridge.__main__ as cli
+    from hivemind_bus_client.identity import NodeIdentity
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
+    monkeypatch.delenv("MATTERMOST_DEDICATED_HOME", raising=False)
+    for key, value in BASE.items():
+        monkeypatch.setenv(key, value)
+    if dedicated:
+        monkeypatch.setenv("MATTERMOST_DEDICATED_HOME", "1")
+    folder = tmp_path / ".config" / "hivemind"
+    folder.mkdir(parents=True)
+    key = folder / "unnamed-node_noise.key"
+    key.write_bytes(b"mounted key")
+    state = folder / "_identity.json"
+
+    def connect(**options):
+        if dedicated:
+            node = NodeIdentity()
+            assert node.noise_key == str(key)
+            if not node.get_pinned_noise_key("test-hub"):
+                node.pin_noise_key("test-hub", "ab" * 32)
+        else:
+            assert not state.exists()
+
+    monkeypatch.setattr(cli, "connect_mattermost_to_hivemind", connect)
+    monkeypatch.setattr(cli.signal, "signal", lambda *args: None)
+    cli.main([])
+    if dedicated:
+        assert NodeIdentity().get_pinned_noise_key("test-hub") == "ab" * 32
+        original = state.read_bytes()
+        monkeypatch.setattr(cli, "connect_mattermost_to_hivemind", lambda **options: None)
+        cli.main([])
+        assert state.read_bytes() == original
+    assert key.read_bytes() == b"mounted key"

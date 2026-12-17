@@ -1,5 +1,10 @@
 # Suggestions: hivemind-mattermost-bridge
 
+## Preserve the identity volume across restarts
+
+Keep the dedicated bridge user's identity directory persistent when possible.
+A fresh ephemeral mount loses remembered hub pins even when the client key is mounted.
+
 ## Keep agent fixtures aligned
 
 Use the bus reply API in any new scenario. Keep checking the actual channel,

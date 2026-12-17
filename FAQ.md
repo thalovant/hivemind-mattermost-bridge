@@ -1,5 +1,12 @@
 # FAQ: hivemind-mattermost-bridge
 
+## What happens on first startup with an empty volume?
+
+The image provisions the dedicated bridge user's identity file with owner-only
+permissions. The client can then pin the hub key. An existing identity is never
+replaced, even if invalid. Leave `MATTERMOST_DEDICATED_HOME` unset on a shared
+host and provision your identity separately.
+
 ## Why did the test hub hear a question but send no reply?
 
 The agent relay treats a message whose source is still the connected peer as a request.

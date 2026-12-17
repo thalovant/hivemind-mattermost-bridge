@@ -1,5 +1,12 @@
 # Maintenance report: hivemind-mattermost-bridge
 
+## 2026-12-16 – Dedicated container home
+
+Codex reproduced the pin failure, implemented explicit identity provisioning for
+the single-user image and added regression coverage for a fresh home and a
+restart. The new test failed before the change and passed afterwards. No secret
+or server key is supplied by the image. The platform's key path stays unchanged.
+
 ## 2026-12-16 – Exercise real reply routing
 
 Codex generated these changes. The loopback client uses an application-specific

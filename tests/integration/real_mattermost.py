@@ -287,9 +287,11 @@ def main() -> int:
         arguments = " ".join(inspect.get("Args") or []) + " " + " ".join(inspect["Config"].get("Cmd") or [])
         check("no secret on the command line", scene["bot_token"] not in arguments and PASSWORD not in arguments,
               f"args={arguments.strip() or '(none)'}")
-        check("/healthz answers", wait(lambda: probe(args.health_port, "/healthz") == 200, 60))
-        check("/readyz is 200 (hub session live and websocket logged in)",
-              wait(lambda: probe(args.health_port, "/readyz") == 200, 120))
+        if not check("/healthz answers", wait(lambda: probe(args.health_port, "/healthz") == 200, 60)):
+            return 1
+        if not check("/readyz is 200 (hub session live and websocket logged in)",
+                     wait(lambda: probe(args.health_port, "/readyz") == 200, 120)):
+            return 1
         uid = subprocess.run(engine() + ["exec", name, "id", "-u"], capture_output=True, text=True).stdout.strip()
         check("process uid is 10001", uid == "10001", f"id -u = {uid}")
 
@@ -326,6 +328,8 @@ def main() -> int:
 
         # 4. a reply under the bot's own answer needs no mention
         first = reply_to(scene["allowed"], "q1")
+        if not first:
+            raise RuntimeError("The bot did not start a thread for q1")
         post(scene["allowed"], "q6 and tomorrow?", root_id=first["id"])
         answer = reply_to(scene["allowed"], "q6")
         check("a reply in the thread the bot started is answered without a mention, in that thread",
@@ -388,6 +392,11 @@ def main() -> int:
         logs = subprocess.run(engine() + ["logs", name], capture_output=True, text=True)
         with open(os.path.join(work, "bridge.log"), "w", encoding="utf-8") as handle:
             handle.write(logs.stdout + logs.stderr)
+        # Print exception classes only. Message text can contain credentials.
+        for line in logs.stderr.splitlines():
+            kind = line.partition(":")[0]
+            if kind.isidentifier() and kind.endswith(("Error", "Exception")):
+                print(f"bridge exception: {kind}")
         print(f"bridge log kept at {work}/bridge.log")
         subprocess.run(engine() + ["rm", "-f", name], capture_output=True)
         hub.stop()

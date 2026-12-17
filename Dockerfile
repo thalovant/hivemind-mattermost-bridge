@@ -15,7 +15,8 @@ RUN pip install --no-cache-dir --upgrade "hivemind-bus-client>=1.0.16a1" \
 # ...), or a secret from the file named by <VARIABLE>_FILE, so no secret is
 # ever passed on the command line where other processes can read it.
 # Nothing secret is baked into the image.
-ENV HOME=/home/bridge \
+ENV MATTERMOST_DEDICATED_HOME=1 \
+    HOME=/home/bridge \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     HIVEMIND_HOST=ws://127.0.0.1 \
